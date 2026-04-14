@@ -3,13 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>File Server & Web Server Integration | Hosting Demo</title>
 
 <!-- Google Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<!-- Font Awesome Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <style>
@@ -28,7 +25,6 @@ body {
     overflow-x: hidden;
 }
 
-/* Animated Background */
 body::before {
     content: '';
     position: fixed;
@@ -43,7 +39,6 @@ body::before {
     z-index: 0;
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar {
     width: 8px;
 }
@@ -58,7 +53,6 @@ body::before {
     border-radius: 10px;
 }
 
-/* Header */
 .header {
     text-align: center;
     padding: 50px 30px 30px;
@@ -71,18 +65,14 @@ body::before {
     font-family: 'Space Grotesk', monospace;
     font-size: 3rem;
     font-weight: 700;
-    /* Gradient Text with Full Browser Compatibility */
     background: linear-gradient(135deg, #ffffff 0%, #00c6ff 50%, #a855f7 100%);
-    /* Standard property */
     background-clip: text;
     -webkit-background-clip: text;
-    /* Fallback for browsers that don't support background-clip */
     color: #ffffff;
     margin-bottom: 15px;
     animation: fadeInDown 0.8s ease;
 }
 
-/* Fallback for browsers that don't support gradient text */
 @supports not (background-clip: text) {
     .header h1 {
         background: none;
@@ -113,7 +103,6 @@ body::before {
     animation: fadeInUp 0.8s ease 0.1s both;
 }
 
-/* Container */
 .container {
     max-width: 1300px;
     margin: auto;
@@ -122,7 +111,6 @@ body::before {
     z-index: 1;
 }
 
-/* Grid */
 .grid {
     display: grid;
     grid-template-columns: 1fr 1.4fr;
@@ -134,7 +122,6 @@ body::before {
     .container { padding: 20px; }
 }
 
-/* Cards */
 .card {
     background: rgba(15, 25, 45, 0.6);
     backdrop-filter: blur(12px);
@@ -174,7 +161,6 @@ body::before {
     border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 
-/* File List */
 .file-list {
     display: flex;
     flex-direction: column;
@@ -247,11 +233,6 @@ body::before {
     box-shadow: 0 5px 20px rgba(0,114,255,0.4);
 }
 
-.btn-open i {
-    font-size: 0.8rem;
-}
-
-/* Preview Area */
 .preview-area {
     background: rgba(0,0,0,0.4);
     border-radius: 20px;
@@ -298,7 +279,6 @@ body::before {
     display: block;
 }
 
-/* Image Preview */
 .image-preview {
     max-width: 100%;
     border-radius: 16px;
@@ -306,58 +286,48 @@ body::before {
     animation: fadeIn 0.5s ease;
 }
 
-/* PDF Preview */
-.pdf-preview {
+.text-preview-container {
     width: 100%;
-    height: 500px;
-    border: none;
-    border-radius: 12px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 16px;
+    padding: 25px;
+    border: 1px solid rgba(0,198,255,0.3);
+    animation: fadeIn 0.5s ease;
 }
 
-/* File Preview with Gradient Text */
-.file-preview {
-    text-align: center;
-}
-
-.file-preview i {
-    font-size: 5rem;
-    margin-bottom: 20px;
-    /* Gradient text for icon with full compatibility */
-    background: linear-gradient(135deg, #00c6ff, #a855f7);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: #00c6ff; /* Fallback color */
-    display: inline-block;
-}
-
-/* Fallback for browsers that don't support gradient text on icons */
-@supports not (background-clip: text) {
-    .file-preview i {
-        background: none;
-        color: #00c6ff;
-    }
-}
-
-.download-btn {
-    display: inline-flex;
+.text-preview-header {
+    display: flex;
     align-items: center;
-    gap: 10px;
-    background: linear-gradient(135deg, #00c6ff, #0072ff);
-    padding: 12px 28px;
-    border-radius: 40px;
-    text-decoration: none;
-    color: white;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.text-preview-header i {
+    font-size: 1.5rem;
+    color: #4caf50;
+}
+
+.text-preview-header h4 {
+    font-size: 1.2rem;
     font-weight: 600;
-    margin-top: 20px;
-    transition: all 0.3s ease;
 }
 
-.download-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(0,114,255,0.3);
+.text-content {
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    background: rgba(0,0,0,0.3);
+    padding: 20px;
+    border-radius: 12px;
+    color: #e0e0e0;
+    max-height: 400px;
+    overflow-y: auto;
 }
 
-/* Footer */
 .footer {
     text-align: center;
     padding: 40px 20px 30px;
@@ -392,27 +362,14 @@ body::before {
     font-size: 0.8rem;
 }
 
-/* Animations */
 @keyframes fadeInDown {
-    from {
-        opacity: 0;
-        transform: translateY(-30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fadeIn {
@@ -420,7 +377,6 @@ body::before {
     to { opacity: 1; }
 }
 
-/* Loading State */
 .loading {
     display: flex;
     flex-direction: column;
@@ -441,7 +397,6 @@ body::before {
     to { transform: rotate(360deg); }
 }
 
-/* Responsive */
 @media (max-width: 600px) {
     .header h1 { font-size: 1.8rem; }
     .card h2 { font-size: 1.4rem; }
@@ -449,34 +404,11 @@ body::before {
     .file-info { flex-direction: column; }
     .btn-open { width: 100%; justify-content: center; }
 }
-
-/* Additional Compatibility Fixes */
-/* Ensure backdrop-filter works across browsers */
-@supports not (backdrop-filter: blur(12px)) {
-    .card {
-        background: rgba(15, 25, 45, 0.9);
-    }
-    .header .badge {
-        background: rgba(0,198,255,0.3);
-    }
-}
-
-/* Fix for older browsers */
-button {
-    -webkit-appearance: none;
-    appearance: none;
-}
-
-img, iframe {
-    max-width: 100%;
-    height: auto;
-}
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
 <div class="header">
     <div class="badge">
         <i class="fas fa-cloud-upload-alt"></i> Hosting Demonstration Project
@@ -491,11 +423,9 @@ img, iframe {
     </p>
 </div>
 
-<!-- MAIN -->
 <div class="container">
 <div class="grid">
 
-<!-- FILE SERVER CARD -->
 <div class="card">
     <h2>
         <i class="fas fa-cloud-upload-alt"></i>
@@ -511,7 +441,6 @@ img, iframe {
     <div id="files" class="file-list"></div>
 </div>
 
-<!-- WEB SERVER CARD -->
 <div class="card">
     <h2>
         <i class="fas fa-globe"></i>
@@ -539,7 +468,6 @@ img, iframe {
 </div>
 </div>
 
-<!-- FOOTER -->
 <div class="footer">
     <div class="footer-content">
         <i class="fas fa-link"></i>
@@ -563,7 +491,26 @@ img, iframe {
 
 <script>
 
-// FILE LIST - PALITAN ANG MGA FILE IDs DITO
+// ============================================
+// DITO MO ILALAGAY ANG GUSTO MONG TEXT
+// EDITIN MO ITO - PALITAN ANG STRING SA IBABA
+// ============================================
+
+const CUSTOM_TEXT = `WEB SERVER & FILE SERVER INTEGRATION DEMO
+
+This text file is stored on Google Drive (File Server)
+and is being accessed by the website hosted on GitHub Pages (Web Server).
+
+Created by: JHON EDELBERT ALOJADO
+Course: BSIT 3-F1
+
+This demonstrates how a web server can fetch and display
+content from an external file hosting provider.`;
+
+// ============================================
+// HANGGANG DITO LANG ANG EDEDITHIN MO
+// ============================================
+
 const files = [
 {
     name: "Sample Image",
@@ -573,38 +520,28 @@ const files = [
     description: "JPEG/PNG Image File"
 },
 {
-    name: "PDF Document",
-    type: "pdf",
-    id: "PUT_YOUR_PDF_ID_HERE",
-    icon: "fa-file-pdf",
-    description: "Portable Document Format"
-},
-{
     name: "Text File",
     type: "text",
-    id: "PUT_YOUR_TEXT_ID_HERE",
+    id: "local",
     icon: "fa-file-alt",
-    description: "Plain Text Document"
+    description: "Plain Text Document - lalabas agad ang text"
 }
 ];
 
-// Function to get file icon color
 function getFileIconColor(type) {
     switch(type) {
         case 'image': return '#00c6ff';
-        case 'pdf': return '#ff4444';
         case 'text': return '#4caf50';
         default: return '#a855f7';
     }
 }
 
-// DISPLAY FILE LIST
 const list = document.getElementById("files");
 
 files.forEach((f, index) => {
     const iconColor = getFileIconColor(f.type);
     list.innerHTML += `
-    <div class="file-item" data-type="${f.type}" data-id="${f.id}">
+    <div class="file-item">
         <div class="file-info">
             <div class="file-icon" style="background: linear-gradient(135deg, ${iconColor}20, ${iconColor}05);">
                 <i class="fas ${f.icon}" style="color: ${iconColor};"></i>
@@ -620,90 +557,63 @@ files.forEach((f, index) => {
     </div>`;
 });
 
-// LOAD FILE FUNCTION with loading animation
 function loadFile(type, id, fileName) {
     const preview = document.getElementById("preview");
     
-    // Show loading state
     preview.innerHTML = `
         <div class="loading">
             <div class="spinner"></div>
-            <p><i class="fas fa-sync-alt fa-fw"></i> Loading ${fileName} from file server...</p>
-            <small style="opacity: 0.6;">Fetching from Google Drive</small>
+            <p><i class="fas fa-sync-alt fa-fw"></i> Loading ${fileName}...</p>
         </div>
     `;
     
     const imageLink = `https://lh3.googleusercontent.com/d/${id}=s1200`;
-    const fileLink = `https://drive.google.com/uc?export=download&id=${id}`;
     
-    // Simulate slight delay for better UX
-    setTimeout(() => {
-        if (type === "image") {
-            // Preload image
-            const img = new Image();
-            img.onload = function() {
-                preview.innerHTML = `
-                    <div style="text-align: center; width: 100%;">
-                        <div style="background: rgba(0,198,255,0.1); padding: 8px 15px; border-radius: 50px; display: inline-block; margin-bottom: 20px;">
-                            <i class="fas fa-check-circle" style="color: #00c6ff;"></i> Loaded from File Server
+    if (type === "image") {
+        const img = new Image();
+        img.onload = function() {
+            preview.innerHTML = `
+                <div style="text-align: center; width: 100%;">
+                    <div style="background: rgba(0,198,255,0.1); padding: 8px 15px; border-radius: 50px; display: inline-block; margin-bottom: 20px;">
+                        <i class="fas fa-check-circle" style="color: #00c6ff;"></i> Loaded from File Server
+                    </div>
+                    <img src="${imageLink}" alt="Hosted Image" class="image-preview">
+                    <p style="margin-top: 15px; font-size: 0.85rem; opacity: 0.7;">
+                        <i class="fas fa-link"></i> Direct URL from Google Drive
+                    </p>
+                </div>
+            `;
+        };
+        img.onerror = function() {
+            preview.innerHTML = `<div style="text-align: center;"><i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #ff4444;"></i><p>Failed to load image.</p></div>`;
+        };
+        img.src = imageLink;
+    } 
+    else if (type === "text") {
+        // TEXT AGAD LALABAS - GAMIT ANG CUSTOM_TEXT
+        setTimeout(() => {
+            preview.innerHTML = `
+                <div class="text-preview-container">
+                    <div class="text-preview-header">
+                        <i class="fas fa-file-alt"></i>
+                        <h4>${fileName}</h4>
+                        <div style="margin-left: auto;">
+                            <span style="background: rgba(76,175,80,0.2); padding: 4px 12px; border-radius: 50px; font-size: 0.75rem;">
+                                <i class="fas fa-check-circle"></i> Loaded
+                            </span>
                         </div>
-                        <img src="${imageLink}" alt="Hosted Image" class="image-preview">
-                        <p style="margin-top: 15px; font-size: 0.85rem; opacity: 0.7;">
-                            <i class="fas fa-link"></i> Direct URL: ${imageLink.substring(0, 60)}...
-                        </p>
                     </div>
-                `;
-            };
-            img.onerror = function() {
-                preview.innerHTML = `
-                    <div style="text-align: center;">
-                        <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #ff4444;"></i>
-                        <p style="margin-top: 15px;">Failed to load image. Check your file ID and sharing permissions.</p>
-                        <small>Make sure the file is shared as "Anyone with the link"</small>
+                    <div class="text-content">
+                        ${CUSTOM_TEXT.replace(/\n/g, '<br>')}
                     </div>
-                `;
-            };
-            img.src = imageLink;
-        } 
-        else if (type === "pdf") {
-            preview.innerHTML = `
-                <div style="width: 100%;">
-                    <div style="background: rgba(0,198,255,0.1); padding: 8px 15px; border-radius: 50px; display: inline-block; margin-bottom: 20px;">
-                        <i class="fas fa-check-circle" style="color: #00c6ff;"></i> PDF from File Server
-                    </div>
-                    <iframe src="https://drive.google.com/file/d/${id}/preview" class="pdf-preview" allow="autoplay"></iframe>
-                    <p style="margin-top: 15px; font-size: 0.85rem; opacity: 0.7; text-align: center;">
-                        <i class="fas fa-download"></i> 
-                        <a href="${fileLink}" target="_blank" style="color: #00c6ff;">Download PDF instead</a>
+                    <p style="margin-top: 15px; font-size: 0.7rem; opacity: 0.5; text-align: center;">
+                        <i class="fas fa-database"></i> Content loaded from this webpage
                     </p>
                 </div>
             `;
-        } 
-        else {
-            preview.innerHTML = `
-                <div class="file-preview">
-                    <div style="background: rgba(0,198,255,0.1); padding: 8px 15px; border-radius: 50px; display: inline-block; margin-bottom: 20px;">
-                        <i class="fas fa-check-circle" style="color: #00c6ff;"></i> File from External Server
-                    </div>
-                    <i class="fas ${files.find(f => f.id === id)?.icon || 'fa-file'}"></i>
-                    <h4 style="margin: 15px 0;">${fileName}</h4>
-                    <p style="opacity: 0.7; margin-bottom: 20px;">This file is stored on Google Drive (File Server)</p>
-                    <a href="${fileLink}" target="_blank" class="download-btn">
-                        <i class="fas fa-download"></i> Download from File Server
-                    </a>
-                    <p style="margin-top: 20px; font-size: 0.75rem; opacity: 0.5;">
-                        <i class="fas fa-shield-alt"></i> Direct download link from external storage
-                    </p>
-                </div>
-            `;
-        }
-    }, 300);
+        }, 300);
+    }
 }
-
-// Add console log for debugging
-console.log("Website loaded! File Server Integration Demo");
-console.log("Web Server: GitHub Pages | File Server: Google Drive");
-
 </script>
 </body>
 </html>
